@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ButtonLink, Container, Logo } from "@/components/ui";
 import { MenuIcon, XIcon } from "@/components/icons";
-import { links, nav } from "@/lib/site";
+import { nav } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -52,11 +52,8 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <ButtonLink href={links.login} variant="ghost">
-            Sign in
-          </ButtonLink>
-          <ButtonLink href={links.register}>Start free trial</ButtonLink>
+        <div className="hidden md:block">
+          <ButtonLink href="/contact">Contact us</ButtonLink>
         </div>
 
         <button
@@ -86,11 +83,10 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-200 pt-4">
-              <ButtonLink href={links.login} variant="secondary">
-                Sign in
+            <div className="mt-3 border-t border-slate-200 pt-4">
+              <ButtonLink href="/contact" className="w-full">
+                Contact us
               </ButtonLink>
-              <ButtonLink href={links.register}>Start free trial</ButtonLink>
             </div>
           </Container>
         </div>

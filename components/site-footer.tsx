@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container, Logo } from "@/components/ui";
-import { links } from "@/lib/site";
+import { support, whatsAppHref } from "@/lib/site";
 
 const columns = [
   {
@@ -22,10 +22,10 @@ const columns = [
     ],
   },
   {
-    title: "Account",
+    title: "Get in touch",
     items: [
-      { href: links.register, label: "Start free trial" },
-      { href: links.login, label: "Sign in" },
+      ...(support.whatsApp ? [{ href: whatsAppHref(support.whatsApp), label: `WhatsApp ${support.whatsApp}` }] : []),
+      ...(support.email ? [{ href: `mailto:${support.email}`, label: support.email }] : []),
     ],
   },
 ];
@@ -34,7 +34,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-slate-50">
       <Container className="py-12 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_repeat(3,1fr)]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           <div className="max-w-xs">
             <Logo />
             <p className="mt-4 text-sm text-slate-600">
@@ -52,7 +52,7 @@ export function SiteFooter() {
                         {item.label}
                       </Link>
                     ) : (
-                      <a href={item.href} className="text-sm text-slate-600 hover:text-slate-900">
+                      <a href={item.href} className="text-sm [overflow-wrap:anywhere] text-slate-600 hover:text-slate-900">
                         {item.label}
                       </a>
                     )}

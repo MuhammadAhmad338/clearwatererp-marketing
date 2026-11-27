@@ -34,7 +34,7 @@ export function ProductPreview() {
       className="overflow-hidden rounded-xl bg-white shadow-2xl ring-1 shadow-brand-900/10 ring-slate-900/10"
     >
       {/* Window chrome */}
-      <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
+      <div className="flex items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-3 py-2 sm:gap-2 sm:px-4 sm:py-2.5">
         <span className="size-2.5 rounded-full bg-slate-300" />
         <span className="size-2.5 rounded-full bg-slate-300" />
         <span className="size-2.5 rounded-full bg-slate-300" />
@@ -60,7 +60,7 @@ export function ProductPreview() {
         </div>
 
         {/* Content */}
-        <div className="min-w-0 flex-1 space-y-4 p-4 sm:p-5">
+        <div className="min-w-0 flex-1 space-y-3 p-3 sm:space-y-4 sm:p-5">
           <div className="flex items-center justify-between">
             <div>
               <div className="text-sm font-semibold text-slate-900">Good morning</div>
@@ -71,11 +71,11 @@ export function ProductPreview() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-lg border border-slate-200 p-3">
+              <div key={s.label} className="rounded-lg border border-slate-200 p-2 sm:p-3">
                 <div className="truncate text-[11px] text-slate-500">{s.label}</div>
-                <div className="mt-1 text-base font-semibold text-slate-900 sm:text-lg">{s.value}</div>
+                <div className="mt-0.5 text-sm font-semibold text-slate-900 sm:mt-1 sm:text-lg">{s.value}</div>
                 <div className={`text-[11px] font-medium ${s.delta.startsWith("-") ? "text-rose-600" : "text-emerald-600"}`}>
                   {s.delta}
                 </div>
@@ -83,10 +83,10 @@ export function ProductPreview() {
             ))}
           </div>
 
-          <div className="grid gap-3 md:grid-cols-5">
-            <div className="rounded-lg border border-slate-200 p-3 md:col-span-3">
+          <div className="grid gap-2 sm:gap-3 md:grid-cols-5">
+            <div className="rounded-lg border border-slate-200 p-2.5 sm:p-3 md:col-span-3">
               <div className="text-xs font-medium text-slate-700">Sales, last 12 months</div>
-              <div className="mt-3 flex h-24 items-end gap-1.5">
+              <div className="mt-2 flex h-16 items-end gap-1 sm:mt-3 sm:h-24 sm:gap-1.5">
                 {bars.map((h, i) => (
                   <div
                     key={i}
@@ -96,7 +96,7 @@ export function ProductPreview() {
                 ))}
               </div>
             </div>
-            <div className="rounded-lg border border-slate-200 p-3 md:col-span-2">
+            <div className="hidden rounded-lg border border-slate-200 p-3 sm:block md:col-span-2">
               <div className="text-xs font-medium text-slate-700">Low stock</div>
               <ul className="mt-2 space-y-2">
                 {lowStock.map((item) => (

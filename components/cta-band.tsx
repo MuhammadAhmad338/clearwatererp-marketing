@@ -1,6 +1,5 @@
 import { ArrowRightIcon } from "@/components/icons";
 import { ButtonLink, Container } from "@/components/ui";
-import { links } from "@/lib/site";
 
 export function CtaBand() {
   return (
@@ -15,15 +14,15 @@ export function CtaBand() {
             Stop juggling registers and spreadsheets.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-brand-100">
-            Set up your company, add your products and opening stock, and send your first invoice today.
+            Tell us about your business and we will set up your company with you, ready for your first invoice.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <ButtonLink href={links.register} variant="light" size="lg">
-              Start free trial
+            <ButtonLink href="/contact" variant="light" size="lg">
+              Contact us
               <ArrowRightIcon className="size-4" />
             </ButtonLink>
-            <ButtonLink href="/contact" size="lg" className="bg-white/10 ring-1 ring-white/20 ring-inset hover:bg-white/20">
-              Talk to us
+            <ButtonLink href="/pricing" size="lg" className="bg-white/10 ring-1 ring-white/20 ring-inset hover:bg-white/20">
+              See pricing
             </ButtonLink>
           </div>
         </div>

@@ -3,17 +3,10 @@
 const trimSlash = (url: string) => url.replace(/\/+$/, "");
 
 export const SITE_URL = trimSlash(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001");
-export const APP_URL = trimSlash(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000");
-
-export const links = {
-  register: `${APP_URL}/register`,
-  login: `${APP_URL}/login`,
-};
-
-/** Optional support contacts (set in .env.local). The contact page hides whichever is missing. */
+/** How people reach you (shown on /contact and in the footer). */
 export const support = {
-  whatsApp: process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP || null,
-  email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || null,
+  whatsApp: "+92 333 6523303",
+  email: "ahmadmuhammad.7700@gmail.com",
 };
 
 export function whatsAppHref(number: string, text?: string) {
@@ -24,7 +17,6 @@ export function whatsAppHref(number: string, text?: string) {
 export const nav = [
   { href: "/features", label: "Features" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export type ModuleKey = "inventory" | "sales" | "purchasing" | "manufacturing" | "finance" | "admin";
@@ -239,6 +231,6 @@ export const faqs = [
   },
   {
     q: "How do I get started?",
-    a: "Create your company from the sign-up page, or message us and we will set it up with you. You can add products and opening stock on the first day.",
+    a: "Contact us on WhatsApp or email and we will set up your company with you. You can add products and opening stock on the first day.",
   },
 ];

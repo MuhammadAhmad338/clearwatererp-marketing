@@ -1,6 +1,6 @@
 import { CheckIcon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui";
-import { links, plans } from "@/lib/site";
+import { plans } from "@/lib/site";
 
 export function PricingCards() {
   return (
@@ -34,12 +34,12 @@ export function PricingCards() {
             )}
           </p>
           <ButtonLink
-            href={links.register}
+            href="/contact"
             variant={plan.featured ? "light" : "secondary"}
             className="mt-6 w-full"
-            aria-label={`Start with ${plan.name}`}
+            aria-label={`Ask about the ${plan.name} plan`}
           >
-            Get started
+            Talk to us
           </ButtonLink>
           <ul className={`mt-8 space-y-3 text-sm ${plan.featured ? "text-brand-50" : "text-slate-700"}`}>
             {plan.highlights.map((h) => (

@@ -16,7 +16,7 @@ import {
 import { PricingCards } from "@/components/pricing-cards";
 import { ProductPreview } from "@/components/product-preview";
 import { ButtonLink, Container, PlanBadge, SectionHeading } from "@/components/ui";
-import { links, modules } from "@/lib/site";
+import { modules } from "@/lib/site";
 
 const steps = [
   {
@@ -67,42 +67,46 @@ export default function HomePage() {
       <section className="relative isolate overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 -z-10 h-[38rem] bg-gradient-to-b from-brand-50 via-brand-50/40 to-white"
+          className="absolute inset-x-0 top-0 -z-10 h-[30rem] sm:h-[38rem] bg-gradient-to-b from-brand-50 via-brand-50/40 to-white"
         />
         <div
           aria-hidden="true"
-          className="absolute top-[-10rem] left-1/2 -z-10 size-[48rem] -translate-x-1/2 rounded-full bg-brand-200/40 blur-3xl"
+          className="absolute top-[-10rem] left-1/2 -z-10 size-[28rem] sm:size-[48rem] -translate-x-1/2 rounded-full bg-brand-200/40 blur-3xl"
         />
-        <Container className="pt-16 pb-20 sm:pt-24 lg:pb-28">
+        <Container className="pt-10 pb-14 sm:pt-24 sm:pb-20 lg:pb-28">
           <div className="mx-auto max-w-3xl text-center">
             <Link
               href="/features#manufacturing"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm text-slate-600 ring-1 ring-slate-200 hover:ring-slate-300"
+              className="inline-flex max-w-full items-center gap-2 rounded-full bg-white py-1 pr-3 pl-1 text-xs text-slate-600 ring-1 ring-slate-200 hover:ring-slate-300 sm:pl-1.5 sm:text-sm"
             >
               <span className="rounded-full bg-brand-600 px-2 py-0.5 text-xs font-semibold text-white">Pro</span>
-              Manufacturing, payroll and contracts
-              <ArrowRightIcon className="size-3.5" />
+              <span className="truncate">
+                Manufacturing<span className="hidden min-[400px]:inline">, payroll and contracts</span>
+                <span className="min-[400px]:hidden"> and more</span>
+              </span>
+              <ArrowRightIcon className="size-3.5 shrink-0" />
             </Link>
-            <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance text-slate-900 sm:text-6xl">
-              Run your whole business <span className="text-brand-600">from one place</span>
+            <h1 className="mt-5 text-[2.125rem] leading-[1.1] font-semibold tracking-tight text-balance text-slate-900 sm:mt-6 sm:text-6xl">
+              Run your whole business <span className="block text-brand-600 sm:inline">from one place</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-pretty text-slate-600 sm:text-xl">
+            <p className="mx-auto mt-5 max-w-2xl text-base text-pretty text-slate-600 sm:mt-6 sm:text-xl">
               ClearwaterERP brings inventory, sales, purchasing and finance together in one simple online system, so
               you always know what you have, what you are owed and what you owe.
             </p>
-            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink href={links.register} size="lg">
-                Start free trial
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:flex sm:justify-center">
+              <ButtonLink href="/contact" size="lg" className="px-3 sm:px-5">
+                Contact us
                 <ArrowRightIcon className="size-4" />
               </ButtonLink>
-              <ButtonLink href="/features" variant="secondary" size="lg">
-                See all features
+              <ButtonLink href="/features" variant="secondary" size="lg" className="px-3 sm:px-5">
+                <span className="sm:hidden">Features</span>
+                <span className="hidden sm:inline">See all features</span>
               </ButtonLink>
             </div>
-            <p className="mt-4 text-sm text-slate-500">No installation. Works on any device.</p>
+            <p className="mt-4 text-xs text-slate-500 sm:text-sm">No installation. Works on any device.</p>
           </div>
 
-          <div className="mx-auto mt-16 max-w-5xl sm:mt-20">
+          <div className="mx-auto mt-10 max-w-5xl sm:mt-20">
             <ProductPreview />
           </div>
         </Container>
