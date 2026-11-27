@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-google-sans-flex), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Clearwater brand: a calm water blue (same scale as the app) */
+  --color-brand-50: #eff8ff;
+  --color-brand-100: #dbeffe;
+  --color-brand-200: #bfe3fe;
+  --color-brand-300: #93d2fd;
+  --color-brand-400: #60b7fa;
+  --color-brand-500: #3b98f6;
+  --color-brand-600: #2479d4;
+  --color-brand-700: #1d6390;
+  --color-brand-800: #1d5277;
+  --color-brand-900: #1d4563;
+  --color-brand-950: #142c42;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-900;
+}
+
+/* <details> FAQ: hide the default marker, rotate our own chevron */
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] > summary .chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
